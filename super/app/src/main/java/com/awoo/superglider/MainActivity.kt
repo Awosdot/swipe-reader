@@ -290,12 +290,12 @@ class MainActivity : AppCompatActivity() {
         if (observers.isEmpty()) startWatching()
     }
 
-    private fun link(label: String, onClick: () -> Unit): TextView = TextView(this).apply {
+    private fun link(label: String, onClick: (View) -> Unit): TextView = TextView(this).apply {
         text = label
         textSize = 14f
         setTextColor(ContextCompat.getColor(this@MainActivity, R.color.accent))
         setPadding(dp(12), dp(12), dp(12), dp(12))
-        setOnClickListener { onClick() }
+        setOnClickListener { onClick(it) }
     }
 
     private fun toggleSort() {
