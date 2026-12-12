@@ -1,4 +1,4 @@
-name: Build Glide Reader and Glide Shelf APKs
+name: Build Glide Reader, Glide Shelf and Super Glider APKs
 
 on:
   push:
@@ -20,9 +20,14 @@ jobs:
       matrix:
         include:
           - app: reader
+            slug: glide-reader
             title: Glide Reader
           - app: shelf
+            slug: glide-shelf
             title: Glide Shelf
+          - app: super
+            slug: super-glider
+            title: Super Glider
     defaults:
       run:
         working-directory: ${{ matrix.app }}
@@ -42,7 +47,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ matrix.app }}/debug.keystore
-          key: signing-key-glide-${{ matrix.app }}-v1
+          key: signing-key-${{ matrix.slug }}-v1
 
       - name: Create signing key if there is none yet
         run: |
@@ -58,7 +63,7 @@ jobs:
       - name: Keep a copy as a workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: glide-${{ matrix.app }}-apk
+          name: ${{ matrix.slug }}-apk
           path: ${{ matrix.app }}/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK to a release for one-tap download
@@ -66,9 +71,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk glide-${{ matrix.app }}.apk
-          gh release delete glide-${{ matrix.app }} --yes --cleanup-tag || true
-          gh release create glide-${{ matrix.app }} glide-${{ matrix.app }}.apk \
+          cp app/build/outputs/apk/debug/app-debug.apk ${{ matrix.slug }}.apk
+          gh release delete ${{ matrix.slug }} --yes --cleanup-tag || true
+          gh release create ${{ matrix.slug }} ${{ matrix.slug }}.apk \
             --title "${{ matrix.title }} (latest)" \
-            --notes "Latest build. Download glide-${{ matrix.app }}.apk and install it." \
+            --notes "Latest build. Download ${{ matrix.slug }}.apk and install it." \
             --target "${{ github.sha }}"
