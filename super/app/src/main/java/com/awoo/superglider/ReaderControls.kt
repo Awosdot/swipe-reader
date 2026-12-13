@@ -93,7 +93,7 @@ class ReaderControls(
             onSeek = { f -> seekTo(f) },
             onDrag = { on -> dragChanged(on) }
         )
-        root.addView(scrub, FrameLayout.LayoutParams(dp(36), FrameLayout.LayoutParams.MATCH_PARENT, Gravity.END).apply {
+        root.addView(scrub, FrameLayout.LayoutParams(dp(36), FrameLayout.LayoutParams.MATCH_PARENT, Gravity.START).apply {
             topMargin = dp(12)
             bottomMargin = dp(12)
         })
@@ -110,8 +110,8 @@ class ReaderControls(
         }
         root.addView(bubble, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-            Gravity.END or Gravity.TOP
-        ).apply { marginEnd = dp(48) })
+            Gravity.START or Gravity.TOP
+        ).apply { marginStart = dp(48) })
 
         playBtn = CircleBtn(act, accent)
         playBtn.glyph = Glyph.PLAY
@@ -120,8 +120,8 @@ class ReaderControls(
             toggleAuto()
             show()
         }
-        root.addView(playBtn, FrameLayout.LayoutParams(dp(48), dp(48), Gravity.END or Gravity.CENTER_VERTICAL).apply {
-            marginEnd = dp(44)
+        root.addView(playBtn, FrameLayout.LayoutParams(dp(48), dp(48), Gravity.START or Gravity.CENTER_VERTICAL).apply {
+            marginStart = dp(44)
         })
 
         val endBtn = CircleBtn(act, accent)
@@ -162,8 +162,8 @@ class ReaderControls(
         row.addView(faster, LinearLayout.LayoutParams(dp(44), dp(44)))
         root.addView(row, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-            Gravity.END or Gravity.CENTER_VERTICAL
-        ).apply { marginEnd = dp(44 + 48 + 10) })
+            Gravity.START or Gravity.CENTER_VERTICAL
+        ).apply { marginStart = dp(44 + 48 + 10) })
         updateChip()
 
         rv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
@@ -286,7 +286,7 @@ class ReaderControls(
 
 private enum class Glyph { PLAY, PAUSE, PLUS, MINUS, END }
 
-/** A slim track down the right edge with a draggable thumb. */
+/** A slim track down the left edge with a draggable thumb. */
 private class ScrubView(
     ctx: Context,
     private val accent: Int,
@@ -312,7 +312,7 @@ private class ScrubView(
     }
 
     override fun onDraw(c: Canvas) {
-        val cx = width - context.dp(14).toFloat()
+        val cx = context.dp(14).toFloat()
         val tw = context.dp(4) / 2f
         rect.set(cx - tw, 0f, cx + tw, height.toFloat())
         c.drawRoundRect(rect, tw, tw, track)
